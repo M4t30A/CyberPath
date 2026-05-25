@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberPath — Guía estratégica de ciberseguridad 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root {
+  --bg: #080c14;
+  --bg-2: #0d1321;
+  --bg-3: #111827;
+  --bg-card: rgba(13,19,33,0.8);
+  --border: rgba(99,130,190,0.12);
+  --border-2: rgba(99,130,190,0.22);
+  --cyan: #00d4ff;
+  --cyan-dim: rgba(0,212,255,0.12);
+  --cyan-glow: rgba(0,212,255,0.25);
+  --violet: #7c3aed;
+  --violet-dim: rgba(124,58,237,0.12);
+  --blue: #3b82f6;
+  --blue-dim: rgba(59,130,246,0.12);
+  --green: #10d9a0;
+  --green-dim: rgba(16,217,160,0.1);
+  --red: #ff4466;
+  --red-dim: rgba(255,68,102,0.1);
+  --amber: #f59e0b;
+  --amber-dim: rgba(245,158,11,0.1);
+  --text-1: #eef2ff;
+  --text-2: #94a3b8;
+  --text-3: #64748b;
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --transition: all 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── NOISE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── AMBIENT GLOW ─── */
+.ambient {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+.ambient-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0,212,255,0.06) 0%, transparent 70%);
+  top: -200px; left: -100px;
+  animation: drift1 20s ease-in-out infinite alternate;
+}
+.ambient-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 70%);
+  bottom: 0; right: -100px;
+  animation: drift2 25s ease-in-out infinite alternate;
+}
+@keyframes drift1 { to { transform: translate(60px, 80px); } }
+@keyframes drift2 { to { transform: translate(-60px, -60px); } }
+
+/* ── LAYOUT ─── */
+.layout {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ── TOPBAR ─── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 12px 24px;
+  background: rgba(8,12,20,0.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-1);
+  letter-spacing: -0.02em;
+}
+.logo-text span { color: var(--cyan); }
+.topbar-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cyan-dim);
+  border: 1px solid rgba(0,212,255,0.2);
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+.topbar-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ── HERO ─── */
+.hero {
+  padding: 72px 0 56px;
+  position: relative;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--violet-dim);
+  border: 1px solid rgba(124,58,237,0.25);
+  color: #a78bfa;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 24px;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 62px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 20px;
+  color: var(--text-1);
+}
+.hero-title .gradient-text {
+  background: linear-gradient(135deg, var(--cyan) 0%, #60a5fa 50%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: 17px;
+  color: var(--text-2);
+  max-width: 580px;
+  line-height: 1.7;
+  margin-bottom: 36px;
+}
+.hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.hero-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+.hero-stat i { color: var(--cyan); font-size: 15px; }
+
+/* ── STATS GRID ─── */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 48px;
+  padding: 24px;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+.stats-strip::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), transparent);
+}
+.stat-item {
+  text-align: center;
+  padding: 8px 0;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--text-1);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-num.c { color: var(--cyan); }
+.stat-num.r { color: var(--red); }
+.stat-num.g { color: var(--green); }
+.stat-num.v { color: #a78bfa; }
+.stat-label {
+  font-size: 11px;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 500;
+}
+
+/* ── NAV TABS ─── */
+.nav-section {
+  margin-bottom: 32px;
+}
+.nav-label {
+  font-size: 11px;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+}
+.nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-3);
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-body);
+  position: relative;
+  white-space: nowrap;
+}
+.tab-btn i { font-size: 14px; }
+.tab-btn:hover {
+  border-color: var(--border-2);
+  color: var(--text-1);
+  background: rgba(13,19,33,0.95);
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(124,58,237,0.15));
+  border-color: rgba(0,212,255,0.35);
+  color: var(--cyan);
+  box-shadow: 0 0 20px rgba(0,212,255,0.08);
+}
+
+/* ── SECTION ─── */
+.section { display: none; animation: fadeUp 0.3s ease forwards; }
+.section.active { display: block; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sec-header { margin-bottom: 28px; }
+.sec-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+  margin-bottom: 6px;
+}
+.sec-desc {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+/* ── ALERTS ─── */
+.alert {
+  display: flex;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 20px;
+  border-left: 3px solid;
+  font-size: 13.5px;
+  line-height: 1.65;
+  backdrop-filter: blur(8px);
+}
+.alert-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.alert strong { font-weight: 600; }
+.alert.danger { background: var(--red-dim); border-color: var(--red); color: #fca5a5; }
+.alert.danger .alert-icon { color: var(--red); }
+.alert.success { background: var(--green-dim); border-color: var(--green); color: #6ee7b7; }
+.alert.success .alert-icon { color: var(--green); }
+.alert.warning { background: var(--amber-dim); border-color: var(--amber); color: #fcd34d; }
+.alert.warning .alert-icon { color: var(--amber); }
+.alert.info { background: var(--blue-dim); border-color: var(--blue); color: #93c5fd; }
+.alert.info .alert-icon { color: var(--blue); }
+
+/* ── CARDS GRID ─── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan-glow), transparent);
+  opacity: 0;
+  transition: var(--transition);
+}
+.card:hover {
+  border-color: var(--border-2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(0,212,255,0.05);
+}
+.card:hover::before { opacity: 1; }
+.card-stat {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--cyan);
+  line-height: 1;
+  margin-bottom: 4px;
+  letter-spacing: -0.03em;
+}
+.card-sublabel {
+  font-size: 10px;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.card-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-1);
+  margin-bottom: 5px;
+}
+.card-body {
+  font-size: 12.5px;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+/* ── PROGRESS BARS ─── */
+.bars-block { margin-bottom: 28px; }
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 11px;
+}
+.bar-label {
+  font-size: 12.5px;
+  color: var(--text-2);
+  min-width: 220px;
+  flex-shrink: 0;
+}
+.bar-track {
+  flex: 1;
+  height: 5px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 99px;
+  overflow: visible;
+  position: relative;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  position: relative;
+  transition: width 1s cubic-bezier(0.4,0,0.2,1);
+  box-shadow: 0 0 10px var(--cyan-glow);
+}
+.bar-pct {
+  font-size: 11.5px;
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  min-width: 36px;
+  text-align: right;
+}
+
+/* ── DIVIDER ─── */
+.divider {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 28px 0;
+  position: relative;
+}
+.divider::after {
+  content: '//';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg);
+  padding: 0 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+/* ── SUBHEADING ─── */
+.subheading {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 24px 0 12px;
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.subheading::before {
+  content: '';
+  width: 16px;
+  height: 1px;
+  background: var(--cyan);
+  display: inline-block;
+}
+
+.body-text {
+  font-size: 13.5px;
+  color: var(--text-2);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+.body-list {
+  padding-left: 0;
+  list-style: none;
+  margin-bottom: 14px;
+}
+.body-list li {
+  font-size: 13.5px;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 6px;
+  padding-left: 18px;
+  position: relative;
+}
+.body-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  top: 3px;
+}
+.body-list li strong, .body-list li b {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+/* ── TWOCOL ─── */
+.twocol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+/* ── TAGS ─── */
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--border-2);
+  color: var(--text-3);
+  margin: 3px;
+  background: rgba(255,255,255,0.03);
+  font-family: var(--font-mono);
+  transition: var(--transition);
+}
+.tag:hover { border-color: var(--cyan); color: var(--cyan); }
+.tag-green { background: var(--green-dim); color: var(--green); border-color: rgba(16,217,160,0.25); }
+.tag-red { background: var(--red-dim); color: var(--red); border-color: rgba(255,68,102,0.25); }
+.tag-amber { background: var(--amber-dim); color: var(--amber); border-color: rgba(245,158,11,0.25); }
+.tag-blue { background: var(--blue-dim); color: var(--blue); border-color: rgba(59,130,246,0.25); }
+.tag-violet { background: var(--violet-dim); color: #a78bfa; border-color: rgba(124,58,237,0.25); }
+.tag-cyan { background: var(--cyan-dim); color: var(--cyan); border-color: rgba(0,212,255,0.25); }
+
+/* ── TIMELINE ─── */
+.timeline {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 28px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 9px; top: 6px; bottom: 6px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--cyan), var(--violet), transparent);
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+}
+.timeline-dot {
+  position: absolute;
+  left: -25px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--border-2);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7px;
+  font-weight: 700;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  transition: var(--transition);
+}
+.timeline-dot.active {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--bg);
+  box-shadow: 0 0 14px var(--cyan-glow);
+}
+.timeline-phase {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  margin-bottom: 3px;
+}
+.timeline-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: 8px;
+}
+.timeline-body {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.7;
+}
+
+/* ── TABLE ─── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.data-table thead tr {
+  background: rgba(0,212,255,0.05);
+  border-bottom: 1px solid var(--border-2);
+}
+.data-table th {
+  padding: 11px 14px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  text-align: left;
+  font-family: var(--font-mono);
+}
+.data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-2);
+  vertical-align: top;
+  line-height: 1.55;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tbody tr { transition: var(--transition); }
+.data-table tbody tr:hover { background: rgba(0,212,255,0.03); }
+.data-table strong { color: var(--text-1); font-weight: 600; }
+
+/* ── ACCORDION ─── */
+.accordion {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  transition: var(--transition);
+}
+.accordion:hover { border-color: var(--border-2); }
+.accordion.open { border-color: rgba(0,212,255,0.2); }
+.accordion-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  cursor: pointer;
+  gap: 12px;
+}
+.accordion-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+.accordion-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.accordion-badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-weight: 600;
+}
+.badge-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(16,217,160,0.2); }
+.badge-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,158,11,0.2); }
+.badge-violet { background: var(--violet-dim); color: #a78bfa; border: 1px solid rgba(124,58,237,0.2); }
+.accordion-chevron {
+  color: var(--text-3);
+  font-size: 16px;
+  transition: transform 0.25s ease;
+}
+.accordion.open .accordion-chevron { transform: rotate(180deg); }
+.accordion-desc {
+  font-size: 12.5px;
+  color: var(--text-3);
+  padding: 0 20px 14px;
+  line-height: 1.6;
+}
+.accordion-body {
+  display: none;
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--border);
+}
+.accordion.open .accordion-body { display: block; }
+
+/* ── WEEKLY PANEL ─── */
+.week-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 16px;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+}
+.week-header {
+  padding: 12px 20px;
+  background: rgba(0,212,255,0.05);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.week-header-title { font-size: 13px; font-weight: 600; color: var(--text-1); }
+.week-row {
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.week-row:last-child { border-bottom: none; }
+.week-day {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  margin-bottom: 4px;
+}
+.week-content { font-size: 12.5px; color: var(--text-2); line-height: 1.65; }
+
+/* ── STEP ROW ─── */
+.step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--cyan-dim);
+  border: 1px solid rgba(0,212,255,0.25);
+  color: var(--cyan);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  margin-top: 1px;
+}
+.step-content { font-size: 13.5px; color: var(--text-2); line-height: 1.7; }
+.step-content strong { color: var(--text-1); font-weight: 600; }
+
+/* ── VECTOR CARD (Errors section) ─── */
+.vc-card {
+  display: flex;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  backdrop-filter: blur(8px);
+  transition: var(--transition);
+}
+.vc-card:hover {
+  border-color: rgba(255,68,102,0.2);
+  background: rgba(255,68,102,0.02);
+}
+.vc-icon { font-size: 20px; color: var(--red); flex-shrink: 0; margin-top: 2px; }
+.vc-title { font-size: 14px; font-weight: 600; color: var(--text-1); margin-bottom: 4px; }
+.vc-body { font-size: 12.5px; color: var(--text-2); line-height: 1.65; }
+
+/* ── FOOTER ─── */
+.footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border);
+  padding: 32px 24px;
+  text-align: center;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-1);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+.footer-logo span { color: var(--cyan); }
+.footer-text { font-size: 13px; color: var(--text-3); line-height: 1.6; }
+.footer-mono { font-family: var(--font-mono); font-size: 11px; color: var(--text-3); margin-top: 16px; }
+
+/* ── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .topbar { padding: 10px 16px; }
+  .topbar-badge { display: none; }
+  .layout { padding: 0 16px 60px; }
+  .hero { padding: 48px 0 36px; }
+  .stats-strip { grid-template-columns: repeat(2, 1fr); }
+  .cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .twocol { grid-template-columns: 1fr; }
+  .bar-label { min-width: 130px; font-size: 11.5px; }
+  .data-table { font-size: 12px; }
+  .data-table th, .data-table td { padding: 10px 10px; }
+}
+@media (max-width: 480px) {
+  .stats-strip { grid-template-columns: 1fr 1fr; gap: 8px; padding: 16px; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .nav-tabs { gap: 5px; }
+  .tab-btn { font-size: 12px; padding: 7px 12px; }
+}
+
+/* ── SCAN LINE ANIMATION ─── */
+.scanline-card {
+  position: relative;
+  overflow: hidden;
+}
+.scanline-card::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, transparent 0%, rgba(0,212,255,0.04) 50%, transparent 100%);
+  animation: scan 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes scan {
+  0% { top: -100%; }
+  100% { top: 100%; }
+}
+
+/* ── LOADING ANIMATION FOR BARS ─── */
+.bar-fill { width: 0; }
+.bars-animated .bar-fill { animation: barLoad 1.2s 0.3s cubic-bezier(0.4,0,0.2,1) forwards; }
+@keyframes barLoad { to { width: var(--w); } }
+</style>
+</head>
+<body>
+
+<div class="ambient ambient-1"></div>
+<div class="ambient ambient-2"></div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <a class="logo" href="#">
+    <div class="logo-icon">⬡</div>
+    <span class="logo-text">Cyber<span>Path</span></span>
+  </a>
+  <div class="topbar-badge">Mentoría Premium 2026</div>
+</header>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow"><i class="ti ti-shield-lock"></i> Ciberseguridad · Roadmap estratégico</div>
+    <h1 class="hero-title">
+      Guía de carrera<br>
+      <span class="gradient-text">primer año</span>
+    </h1>
+    <p class="hero-sub">Análisis brutal del mercado real. Roadmap con evidencia. 10 secciones completas para pasar de cero a profesional demandado en IT/Ciberseguridad.</p>
+    <div class="hero-meta">
+      <span class="hero-stat"><i class="ti ti-book-2"></i> 10 módulos completos</span>
+      <span class="hero-stat"><i class="ti ti-clock"></i> Actualizado 2026</span>
+      <span class="hero-stat"><i class="ti ti-users"></i> Para principiantes e intermedios</span>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip scanline-card">
+    <div class="stat-item">
+      <div class="stat-num c">97%</div>
+      <div class="stat-label">Usan IA en seguridad</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num r">12%</div>
+      <div class="stat-label">Empresas buscan juniors</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num g">29%</div>
+      <div class="stat-label">Crecimiento al 2030</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num v">64%</div>
+      <div class="stat-label">Requieren skills IA</div>
+    </div>
+  </div>
+
+  <!-- NAV TABS -->
+  <div class="nav-section">
+    <div class="nav-label">// Módulos</div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="goSec(0)"><i class="ti ti-chart-bar"></i> Mercado 2026</button>
+      <button class="tab-btn" onclick="goSec(1)"><i class="ti ti-map-2"></i> Roadmap</button>
+      <button class="tab-btn" onclick="goSec(2)"><i class="ti ti-layout-grid"></i> Áreas</button>
+      <button class="tab-btn" onclick="goSec(3)"><i class="ti ti-certificate"></i> Certificaciones</button>
+      <button class="tab-btn" onclick="goSec(4)"><i class="ti ti-code"></i> Lenguajes</button>
+      <button class="tab-btn" onclick="goSec(5)"><i class="ti ti-briefcase"></i> Portfolio</button>
+      <button class="tab-btn" onclick="goSec(6)"><i class="ti ti-calendar"></i> Plan diario</button>
+      <button class="tab-btn" onclick="goSec(7)"><i class="ti ti-alert-triangle"></i> Errores fatales</button>
+      <button class="tab-btn" onclick="goSec(8)"><i class="ti ti-robot"></i> IA como aliada</button>
+      <button class="tab-btn" onclick="goSec(9)"><i class="ti ti-compass"></i> Caminos</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION 0 · MERCADO
+  ══════════════════════════════════════ -->
+  <section class="section active" id="s0">
+    <div class="sec-header">
+      <div class="sec-title">Realidad del mercado 2026</div>
+      <div class="sec-desc">Lo que ningún recruiter te dice en público. Datos reales, sin filtro.</div>
+    </div>
+
+    <div class="alert danger">
+      <i class="ti ti-alert-circle alert-icon"></i>
+      <div><strong>Verdad incómoda:</strong> Solo el 12% de empresas prioriza contratar juniors. El 70% busca senior. El mercado junior está saturado de egresados de bootcamps de 3 meses que creen que con un Security+ ya son profesionales.</div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-stat">97%</div>
+        <div class="card-sublabel">Usan IA en seguridad</div>
+        <div class="card-body">Las organizaciones ya operan con IA/ML. No saber usarlas = ser invisible para los recruiters.</div>
+      </div>
+      <div class="card">
+        <div class="card-stat" style="color:var(--violet)">64%</div>
+        <div class="card-sublabel">Requieren habilidades IA</div>
+        <div class="card-body">De las ofertas 2026 exigen IA, ML o automatización como requisito explícito.</div>
+      </div>
+      <div class="card">
+        <div class="card-stat" style="color:var(--red)">52%</div>
+        <div class="card-sublabel">Roles junior amenazados</div>
+        <div class="card-body">Profesionales creen que la IA reducirá roles Tier-1 SOC y vulnerability scanning básico.</div>
+      </div>
+      <div class="card">
+        <div class="card-stat" style="color:var(--green)">29%</div>
+        <div class="card-sublabel">Crecimiento hasta 2030</div>
+        <div class="card-body">Proyectado en seguridad. La demanda total existe. El acceso junior es el problema.</div>
+      </div>
+    </div>
+
+    <div class="subheading">Áreas con mayor crecimiento real</div>
+    <div class="bars-block bars-animated">
+      <div class="bar-row"><span class="bar-label">Cloud Security (AWS/Azure/GCP)</span><div class="bar-track"><div class="bar-fill" style="--w:95%"></div></div><span class="bar-pct">95%</span></div>
+      <div class="bar-row"><span class="bar-label">Detection Engineering</span><div class="bar-track"><div class="bar-fill" style="--w:90%"></div></div><span class="bar-pct">90%</span></div>
+      <div class="bar-row"><span class="bar-label">AI Security / AI Red Team</span><div class="bar-track"><div class="bar-fill" style="--w:88%"></div></div><span class="bar-pct">88%</span></div>
+      <div class="bar-row"><span class="bar-label">Application Security</span><div class="bar-track"><div class="bar-fill" style="--w:85%"></div></div><span class="bar-pct">85%</span></div>
+      <div class="bar-row"><span class="bar-label">Security Automation</span><div class="bar-track"><div class="bar-fill" style="--w:83%"></div></div><span class="bar-pct">83%</span></div>
+      <div class="bar-row"><span class="bar-label">Pentesting (OSCP+)</span><div class="bar-track"><div class="bar-fill" style="--w:75%"></div></div><span class="bar-pct">75%</span></div>
+      <div class="bar-row"><span class="bar-label">DevSecOps</span><div class="bar-track"><div class="bar-fill" style="--w:72%"></div></div><span class="bar-pct">72%</span></div>
+      <div class="bar-row"><span class="bar-label">SOC Tier 1 genérico</span><div class="bar-track"><div class="bar-fill" style="--w:30%; background: linear-gradient(90deg, var(--red), #ff8866);"></div></div><span class="bar-pct" style="color:var(--red)">30%</span></div>
+    </div>
+
+    <hr class="divider">
+    <div class="subheading">Qué está quedando obsoleto vs qué tiene futuro</div>
+    <div class="twocol">
+      <div class="alert danger" style="margin-bottom:0">
+        <i class="ti ti-trending-down alert-icon"></i>
+        <div>
+          <strong>Evita perder tiempo en:</strong>
+          <ul class="body-list" style="margin-top:8px;margin-bottom:0">
+            <li>SOC Tier-1 sin automatización</li>
+            <li>Vulnerability scanning manual básico</li>
+            <li>CEH puramente teórico</li>
+            <li>Firewalls on-premise legacy</li>
+            <li>Antivirus sin ML</li>
+            <li>Herramientas abandonadas como fin</li>
+          </ul>
+        </div>
+      </div>
+      <div class="alert success" style="margin-bottom:0">
+        <i class="ti ti-trending-up alert-icon"></i>
+        <div>
+          <strong>Invierte tiempo en:</strong>
+          <ul class="body-list" style="margin-top:8px;margin-bottom:0">
+            <li>Cloud-native security</li>
+            <li>Detection Engineering + SIEM moderno</li>
+            <li>Python/Bash para automatización</li>
+            <li>Prompt injection y AI red teaming</li>
+            <li>Kubernetes y container hardening</li>
+            <li>Zero Trust architecture</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="alert warning" style="margin-top:14px">
+      <i class="ti ti-bulb alert-icon"></i>
+      <div><strong>Lo que diferencia al junior que consigue trabajo:</strong> Portfolio real > certificaciones. GitHub activo > cursos de YouTube. Blog con writeups > CV con lista de tools. CTF rankings > teoría sin práctica. Especialización > generalismo total.</div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 1 · ROADMAP
+  ══════════════════════════════════════ -->
+  <section class="section" id="s1">
+    <div class="sec-header">
+      <div class="sec-title">Roadmap estratégico 2026–2030</div>
+      <div class="sec-desc">Si volviera a empezar hoy. Etapas claras con objetivos medibles. Sin atajos que no funcionan.</div>
+    </div>
+
+    <div class="alert info">
+      <i class="ti ti-info-circle alert-icon"></i>
+      <div><strong>Principio fundamental:</strong> Los fundamentos no se pueden saltar. La profundidad fundacional es lo que separa a los que duran de los que se estancan. Cada vez que ves a alguien que "aprendió pentesting en 30 días sin saber redes", es alguien que plateó en cuanto enfrentó un problema real.</div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot active">1</div>
+        <div class="timeline-phase">Meses 1–3 · Fase fundacional</div>
+        <div class="timeline-title">Construir la base que todos ignoran</div>
+        <div class="timeline-body">
+          <ul class="body-list">
+            <li><strong>Linux profundo:</strong> filesystem, permisos, procesos, systemd, networking desde terminal. Kali + Ubuntu Server. Vivir en la terminal.</li>
+            <li><strong>Redes desde cero:</strong> TCP/IP en Wireshark, subnetting sin calculadora, DNS/HTTP/HTTPS a nivel de paquetes. TryHackMe Pre-Security path.</li>
+            <li><strong>Python básico funcional:</strong> scripts, archivos, requests HTTP, sockets. No necesitas ser dev, necesitas automatizar.</li>
+            <li><strong>Bash scripting:</strong> pipes, grep, awk, sed, cron. Automatizar tareas desde el día uno.</li>
+            <li><strong>Inglés técnico activo:</strong> leer documentación y CVEs en inglés. Es el idioma del campo, sin excusas.</li>
+          </ul>
+          <div style="margin-top:10px"><span class="tag tag-green">TryHackMe</span><span class="tag tag-green">OverTheWire Bandit</span><span class="tag tag-green">NetworkChuck</span><span class="tag tag-green">CS50 gratis</span></div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">2</div>
+        <div class="timeline-phase">Meses 4–8 · Especialización inicial</div>
+        <div class="timeline-title">Elegir dirección y construir habilidades reales</div>
+        <div class="timeline-body">
+          <ul class="body-list">
+            <li><strong>Protocolos en profundidad:</strong> HTTP, TLS/SSL, DNS attacks, DHCP. Lab con GNS3 o Cisco Packet Tracer.</li>
+            <li><strong>CompTIA Security+:</strong> prepáralo estudiando el contenido real, no memorizando dumps. Abre puertas en empresas y gobierno.</li>
+            <li><strong>Primer CTF serio:</strong> HackTheBox Starting Point completo. PicoCTF. Documenta todo en blog o repo.</li>
+            <li><strong>Herramientas core:</strong> Nmap profundo, Wireshark avanzado, Burp Suite Community, Metasploit con comprensión real.</li>
+            <li><strong>Homelab propio:</strong> VirtualBox/VMware, pfSense, red segmentada para practicar.</li>
+          </ul>
+          <div style="margin-top:10px"><span class="tag tag-green">HackTheBox</span><span class="tag tag-green">PicoCTF</span><span class="tag tag-green">Security+ CompTIA</span><span class="tag tag-green">Homelab</span></div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">3</div>
+        <div class="timeline-phase">Meses 9–18 · Profundidad técnica</div>
+        <div class="timeline-title">Especialización real + primer proyecto de portfolio</div>
+        <div class="timeline-body">
+          <ul class="body-list">
+            <li><strong>Elige tu path:</strong> Ofensivo → OSCP prep + TCM Security. Defensivo → Detection Engineering + Elastic SIEM. Cloud → AWS Security Specialty + CloudGoat.</li>
+            <li><strong>Python para seguridad:</strong> herramientas propias, automatizar scans, parsear logs, exploits básicos.</li>
+            <li><strong>Active Directory:</strong> 80% del mundo empresarial. BloodHound, Mimikatz, Kerberoasting obligatorios.</li>
+            <li><strong>Primer proyecto portfolio real:</strong> que resuelva un problema real o analice un CVE público.</li>
+            <li><strong>Networking activo:</strong> Twitter/X técnico, LinkedIn con contenido, Discord comunidades HTB/THM.</li>
+          </ul>
+          <div style="margin-top:10px"><span class="tag tag-green">TCM Security</span><span class="tag tag-green">OSCP prep</span><span class="tag tag-green">AWS Cloud Practitioner</span><span class="tag tag-green">GitHub activo</span></div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">4</div>
+        <div class="timeline-phase">Meses 19–36 · Posicionamiento laboral</div>
+        <div class="timeline-title">Construir reputación antes del título</div>
+        <div class="timeline-body">
+          <ul class="body-list">
+            <li><strong>Portfolio sólido:</strong> 3–5 proyectos en GitHub con README profesional. Al menos 1 herramienta original.</li>
+            <li><strong>Bug Bounty:</strong> HackerOne, Bugcrowd. El proceso enseña más que cualquier curso. Un CVE publicado vale más que 10 certificaciones.</li>
+            <li><strong>Certificación de profundidad:</strong> OSCP (ofensivo), GIAC GCIH (defensivo), AWS Security Specialty (cloud).</li>
+            <li><strong>Blog técnico con 20+ posts:</strong> writeups de CTFs, análisis de malware, labs documentados. SEO personal permanente.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">5</div>
+        <div class="timeline-phase">Años 3–5 · Consolidación</div>
+        <div class="timeline-title">Profesional mid-level con especialización clara</div>
+        <div class="timeline-body">
+          <ul class="body-list">
+            <li><strong>Certificaciones avanzadas:</strong> OSEP/OSWE (ofensivo), GREM (malware), CCSP (cloud), o CISSP para liderazgo.</li>
+            <li><strong>Mentoría inversa:</strong> empezar a mentorear juniors. Enseñar es la forma más rápida de consolidar conocimiento.</li>
+            <li><strong>AI security:</strong> AI red teaming, prompt injection, seguridad de LLMs. El campo que más crecerá en 2026–2030.</li>
+            <li><strong>Trabajo remoto internacional:</strong> portfolio + certificaciones + inglés + especialización = acceso a empresas de EEUU/Europa.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="subheading">Fundamentos que NO se pueden saltar</div>
+    <table class="data-table">
+      <thead><tr><th>Área</th><th>Por qué es obligatoria</th><th>Nivel requerido</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Redes TCP/IP</strong></td><td>Sin entender paquetes no puedes defender ni atacar nada. Es el idioma de internet.</td><td><span class="tag tag-amber">Intermedio real</span></td></tr>
+        <tr><td><strong>Linux</strong></td><td>99% de servidores, herramientas y labs son Linux. Es el entorno de trabajo.</td><td><span class="tag tag-amber">Cómodo en terminal</span></td></tr>
+        <tr><td><strong>Python básico</strong></td><td>Automatización, exploit scripting, análisis de datos. Ahorra horas semanales.</td><td><span class="tag tag-green">Funcional</span></td></tr>
+        <tr><td><strong>Inglés técnico</strong></td><td>Toda documentación, CVEs, papers, comunidades relevantes están en inglés.</td><td><span class="tag tag-amber">Lectura fluida</span></td></tr>
+        <tr><td><strong>Criptografía básica</strong></td><td>TLS, hashing, PKI, JWT. Sin esto no entiendes seguridad moderna.</td><td><span class="tag tag-green">Conceptual sólido</span></td></tr>
+        <tr><td><strong>Active Directory</strong></td><td>80% de empresas lo usan. La mayoría de ataques corporativos lo involucran.</td><td><span class="tag tag-amber">Intermedio</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 2 · ÁREAS
+  ══════════════════════════════════════ -->
+  <section class="section" id="s2">
+    <div class="sec-header">
+      <div class="sec-title">Áreas de ciberseguridad en 2026</div>
+      <div class="sec-desc">Análisis honesto de futuro, demanda y dificultad de entrada. Haz clic en cada área para expandir.</div>
+    </div>
+
+    <div class="accordion" onclick="toggleAcc(this)">
+      <div class="accordion-header">
+        <div><div class="accordion-name">Cloud Security</div></div>
+        <div class="accordion-right"><span class="accordion-badge badge-green">Demanda máxima</span><i class="ti ti-chevron-down accordion-chevron"></i></div>
+      </div>
+      <div class="accordion-desc">AWS/Azure/GCP security. Mayor crecimiento salarial en 2026. Toda empresa migra a cloud.</div>
+      <div class="accordion-body">
+        <p class="body-text">El 95% de empresas usa algún proveedor cloud. Los errores de configuración son la causa #1 de brechas. No hay suficientes profesionales que entiendan IAM privilege escalation, SSRF, serverless security y misconfigured storage.</p>
+        <div class="subheading" style="margin-top:0">Skills clave</div>
+        <div><span class="tag">AWS IAM</span><span class="tag">Terraform</span><span class="tag">CloudTrail</span><span class="tag">GuardDuty</span><span class="tag">Kubernetes</span><span class="tag">Container security</span><span class="tag">Prowler</span><span class="tag">ScoutSuite</span></div>
+        <div class="subheading">Cómo entrar</div>
+        <p class="body-text">AWS Cloud Practitioner → AWS Security Specialty. Práctica con CloudGoat y Flaws.cloud. Estudia los top 10 cloud misconfigurations. Proyecto ideal: análisis de una cuenta AWS con Prowler, documentar los hallazgos.</p>
+        <div><span class="tag tag-green">Salario entry: $95k–130k USD</span><span class="tag tag-blue">Trabajo remoto: excelente</span></div>
+      </div>
+    </div>
+
+    <div class="accordion" onclick="toggleAcc(this)">
+      <div class="accordion-header">
+        <div><div class="accordion-name">Detection Engineering</div></div>
+        <div class="accordion-right"><span class="accordion-badge badge-green">En explosión</span><i class="ti ti-chevron-down accordion-chevron"></i></div>
+      </div>
+      <div class="accordion-desc">Construir reglas y sistemas que detectan ataques. Blue Team 2.0. Mucho más técnico que SOC tradicional.</div>
+      <div class="accordion-body">
+        <p class="body-text">Las empresas no quieren solo analistas que miran alertas. Quieren ingenieros que construyen los sistemas que generan esas alertas. Es el rol más demandado en Blue Team en 2026.</p>
+        <div class="subheading" style="margin-top:0">Skills clave</div>
+        <div><span class="tag">Elastic/Splunk</span><span class="tag">SIGMA rules</span><span class="tag">KQL</span><span class="tag">MITRE ATT&CK</span><span class="tag">Python</span><span class="tag">Threat Hunting</span></div>
+        <div class="subheading">Cómo entrar</div>
+        <p class="body-text">Blue Team Labs Online + LetsDefend. Escribir reglas SIGMA para ataques conocidos. Dominar Elastic Stack. Proyecto: homelab con Elastic SIEM detectable contra Atomic Red Team.</p>
+        <div><span class="tag tag-green">Salario entry: $85k–110k USD</span><span class="tag tag-blue">Trabajo remoto: muy bueno</span></div>
+      </div>
+    </div>
+
+    <div class="accordion" onclick="toggleAcc(this)">
+      <div class="accordion-header">
+        <div><div class="accordion-name">Pentesting / Ofensivo</div></div>
+        <div class="accordion-right"><span class="accordion-badge badge-amber">Alta competencia</span><i class="ti ti-chevron-down accordion-chevron"></i></div>
+      </div>
+      <div class="accordion-desc">Red team, pentesting externo/interno, bug bounty. El más visible pero también el más competitivo.</div>
+      <div class="accordion-body">
+        <p class="body-text">El más glamoroso del campo pero también el más difícil de entrar. OSCP es el estándar mínimo real. El mercado junior está saturado, el senior escasea. Diferenciarse requiere especialización profunda: AD attacks, cloud pentesting, o appsec.</p>
+        <div class="subheading" style="margin-top:0">Skills clave</div>
+        <div><span class="tag">Nmap</span><span class="tag">Burp Suite</span><span class="tag">Metasploit</span><span class="tag">BloodHound</span><span class="tag">Python</span><span class="tag">Report writing</span></div>
+        <div class="subheading">Cómo entrar</div>
+        <p class="body-text">HackTheBox Pro Hacker → OSCP. TCM Security para preparación. Writeups públicos de máquinas. Bug bounty en paralelo para monetizar mientras aprendes.</p>
+        <div><span class="tag tag-green">Salario OSCP: $90k–140k USD</span><span class="tag tag-amber">Remoto: depende del rol</span></div>
+      </div>
+    </div>
+
+    <div class="accordion" onclick="toggleAcc(this)">
+      <div class="accordion-header">
+        <div><div class="accordion-name">Application Security (AppSec)</div></div>
+        <div class="accordion-right"><span class="accordion-badge badge-green">Demanda creciente</span><i class="ti ti-chevron-down accordion-chevron"></i></div>
+      </div>
+      <div class="accordion-desc">Security reviews de código, SAST/DAST, threat modeling. Rol puente entre desarrollo y seguridad.</div>
+      <div class="accordion-body">
+        <p class="body-text">Las empresas tech grandes tienen más AppSec engineers que pentesters. Requiere entender código (no ser dev) y vulnerabilidades web profundamente. OWASP Top 10 es el punto de partida.</p>
+        <div class="subheading" style="margin-top:0">Skills clave</div>
+        <div><span class="tag">PortSwigger</span><span class="tag">OWASP Top 10</span><span class="tag">SAST tools</span><span class="tag">Python/JS reading</span><span class="tag">Threat modeling</span></div>
+        <div><span class="tag tag-green">Salario: $95k–135k USD</span><span class="tag tag-blue">Remoto: excelente</span></div>
+      </div>
+    </div>
+
+    <div class="accordion" onclick="toggleAcc(this)">
+      <div class="accordion-header">
+        <div><div class="accordion-name">AI Security / AI Red Team</div></div>
+        <div class="accordion-right"><span class="accordion-badge badge-violet">El futuro</span><i class="ti ti-chevron-down accordion-chevron"></i></div>
+      </div>
+      <div class="accordion-desc">Seguridad de sistemas IA, prompt injection, adversarial ML. El nicho que más crecerá hasta 2030.</div>
+      <div class="accordion-body">
+        <p class="body-text">Hay muy pocos profesionales que entiendan tanto seguridad como sistemas de IA. El nicho perfecto para quien empieza en 2026. Prompt injection, model extraction, data poisoning, seguridad de APIs de LLMs.</p>
+        <div class="subheading" style="margin-top:0">Skills clave</div>
+        <div><span class="tag">Prompt injection</span><span class="tag">Adversarial ML</span><span class="tag">LLM security</span><span class="tag">Python</span><span class="tag">API security</span></div>
+        <div><span class="tag tag-violet">Salario: $120k–180k USD</span><span class="tag tag-blue">Remoto: muy bueno</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 3 · CERTIFICACIONES
+  ══════════════════════════════════════ -->
+  <section class="section" id="s3">
+    <div class="sec-header">
+      <div class="sec-title">Certificaciones — La guía real</div>
+      <div class="sec-desc">Cuáles valen la pena, cuáles son una trampa, y en qué orden hacerlas. Sin romantizar el papel.</div>
+    </div>
+
+    <div class="alert warning">
+      <i class="ti ti-alert-triangle alert-icon"></i>
+      <div><strong>Regla de oro:</strong> Una certificación sin habilidad demostrable detrás no vale nada en 2026. El mercado valora portfolio + certificación. Certificación sola = candidato invisible. Certifica lo que ya sabes hacer, no para aprender desde cero.</div>
+    </div>
+
+    <table class="data-table">
+      <thead><tr><th>Certificación</th><th>Para qué sirve realmente</th><th>Valor real</th><th>Costo aprox.</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CompTIA Security+</strong></td><td>Abrir puertas en gobierno, corporativo grande. Baseline reconocido en USA. Muchas ofertas de entry-level la piden.</td><td><span class="tag tag-green">Alto</span></td><td>~$400 USD</td></tr>
+        <tr><td><strong>eJPT (eLearnSecurity)</strong></td><td>Primera cert práctica real. Barata, accesible, demuestra habilidad básica en pentesting. Buen punto de partida.</td><td><span class="tag tag-green">Bueno</span></td><td>~$200 USD</td></tr>
+        <tr><td><strong>OSCP (Offensive Security)</strong></td><td>El estándar real del mercado ofensivo. Demanda técnica alta. Abre puertas que nada más abre. El que más pesa en un CV de pentester.</td><td><span class="tag tag-cyan">Muy alto</span></td><td>~$1,499 USD</td></tr>
+        <tr><td><strong>AWS Security Specialty</strong></td><td>Rol de cloud security. Requiere AWS Solutions Architect primero. Muy demandado en empresas con infraestructura cloud.</td><td><span class="tag tag-green">Alto</span></td><td>~$300 USD</td></tr>
+        <tr><td><strong>GIAC GCIH</strong></td><td>Incident response y blue team. Reconocido en corporate y gobierno. Caro pero muy valorado para roles defensivos.</td><td><span class="tag tag-green">Alto</span></td><td>~$2,000 USD</td></tr>
+        <tr><td><strong>CEH (Certified Ethical Hacker)</strong></td><td>Muy teórica, dumps ampliamente disponibles. Pesa poco técnicamente. Útil solo para mercados específicos que la piden explícitamente.</td><td><span class="tag tag-red">Bajo técnico</span></td><td>~$950 USD</td></tr>
+      </tbody>
+    </table>
+
+    <div class="subheading">Rutas de certificación por objetivo</div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-title">🗡 Ruta Ofensiva</div>
+        <div class="card-body" style="margin-top:8px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="tag tag-green" style="width:fit-content">Security+</span>
+            <span style="font-size:11px;color:var(--text-3);padding-left:4px">↓</span>
+            <span class="tag tag-amber" style="width:fit-content">eJPT</span>
+            <span style="font-size:11px;color:var(--text-3);padding-left:4px">↓</span>
+            <span class="tag tag-cyan" style="width:fit-content">OSCP</span>
+            <span style="font-size:11px;color:var(--text-3);padding-left:4px">↓</span>
+            <span class="tag tag-violet" style="width:fit-content">OSEP / CRTE</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🛡 Ruta Defensiva</div>
+        <div class="card-body" style="margin-top:8px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="tag tag-green" style="width:fit-content">Security+</span>
+            <span style="font-size:11px;color:var(--text-3);padding-left:4px">↓</span>
+            <span class="tag tag-amber" style="width:fit-content">CySA+</span>
+            <span style="font-size:11px;color:var(--text-3);padding-left:4px">↓</span>
+            <span class="tag tag-cyan" style="width:fit-content">GIAC GCIH</span>
+            <span style="font-size:11px;color:var(--text-3);padding-left:4px">↓</span>
+            <span class="tag tag-violet" style="width:fit-content">CISSP</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">☁ Ruta Cloud</div>
+        <div class="card-body" style="margin-top:8px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span class="tag tag-green" style="width:fit-content">AWS Practitioner</span>
+            <span style="font-size:11px;color:var(--text-3);padding-left:4px">↓</span>
+            <span class="tag tag-amber" style="width:fit-content">Solutions Architect</span>
+            <span style="font-size:11px;color:var(--text-3);padding-left:4px">↓</span>
+            <span class="tag tag-cyan" style="width:fit-content">Security Specialty</span>
+            <span style="font-size:11px;color:var(--text-3);padding-left:4px">↓</span>
+            <span class="tag tag-violet" style="width:fit-content">CCSP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 4 · LENGUAJES
+  ══════════════════════════════════════ -->
+  <section class="section" id="s4">
+    <div class="sec-header">
+      <div class="sec-title">Lenguajes de programación</div>
+      <div class="sec-desc">No necesitas ser desarrollador. Necesitas automatizar, leer código y entender cómo funciona lo que atacas o defiendes.</div>
+    </div>
+
+    <div class="alert info">
+      <i class="ti ti-info-circle alert-icon"></i>
+      <div><strong>Regla de prioridad:</strong> Python primero, siempre. Bash en paralelo. Lo demás según tu especialización. Quien dice que necesitas saber 5 lenguajes para empezar no entiende el mercado actual.</div>
+    </div>
+
+    <div class="step-row"><div class="step-num">1</div><div class="step-content"><strong>Python funcional en 60 días:</strong> variables, funciones, listas, dicts, archivos, requests HTTP, sockets. No necesitas POO compleja. Recurso: Automate the Boring Stuff (gratis online) + Python.org tutorial oficial.</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-content"><strong>Bash en paralelo con Linux:</strong> cada vez que hagas algo repetitivo en terminal, escríbelo como script. OverTheWire Bandit te enseña Bash mientras aprendes Linux simultáneamente.</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-content"><strong>Python para seguridad (mes 4+):</strong> escribir un port scanner, un subdomain enumerator, un log parser. Bibliotecas clave: scapy, requests, paramiko, impacket. Estudiar herramientas existentes leyendo su código fuente.</div></div>
+    <div class="step-row"><div class="step-num">4</div><div class="step-content"><strong>Leer JavaScript (mes 8+):</strong> no aprender a escribir apps, sino leer código para encontrar XSS, eval() inseguro, secrets en client-side. PortSwigger Web Security Academy es el recurso definitivo.</div></div>
+    <div class="step-row"><div class="step-num">5</div><div class="step-content"><strong>Go en año 2:</strong> escribir un tool simple de reconocimiento. Leer código de Nuclei, Naabu. Tour of Go (tour.golang.org) como intro oficial, gratuita y excelente.</div></div>
+
+    <hr class="divider">
+    <div class="subheading">Proyectos Python para construir mientras aprendes</div>
+    <div class="alert success">
+      <i class="ti ti-code alert-icon"></i>
+      <div>
+        <ul class="body-list" style="margin-bottom:0">
+          <li><strong>Port scanner con threading</strong> — 50 líneas, resultado real, demuestra sockets y concurrencia</li>
+          <li><strong>Subdomain brute-forcer</strong> — requests + wordlists, resultado visible para presentar</li>
+          <li><strong>Log parser de access.log</strong> — detecta patrones de ataques (SQL injection, path traversal)</li>
+          <li><strong>VirusTotal API client</strong> — llama a la API, analiza un hash, produce reporte JSON</li>
+          <li><strong>Nmap report generator</strong> — parsea XML output de Nmap y genera reporte HTML</li>
+          <li><strong>Password strength checker</strong> — evalúa políticas, verifica contra diccionarios comunes</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 5 · PORTFOLIO
+  ══════════════════════════════════════ -->
+  <section class="section" id="s5">
+    <div class="sec-header">
+      <div class="sec-title">Portfolio profesional que consigue trabajo</div>
+      <div class="sec-desc">Lo que publicas define quién eres antes de que te conozcan. Ejemplos concretos y accionables.</div>
+    </div>
+
+    <div class="alert success">
+      <i class="ti ti-star alert-icon"></i>
+      <div><strong>El portfolio ES tu CV real en 2026.</strong> Una empresa prefiere contratar a alguien sin título pero con GitHub activo, blog técnico y HackTheBox Pro Hacker, sobre alguien con título universitario pero sin evidencia práctica demostrable.</div>
+    </div>
+
+    <div class="subheading">GitHub — Tu evidencia técnica pública</div>
+    <div class="step-row"><div class="step-num">1</div><div class="step-content"><strong>Herramienta propia en Python:</strong> no copies herramientas existentes. Crea algo tuyo aunque sea pequeño. Ejemplo: "subbrute-ng — subdomain bruteforcer con soporte para resolvers custom y output JSON". README profesional con instalación, uso y ejemplos.</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-content"><strong>Writeups de CTF documentados:</strong> cada máquina de HackTheBox o reto que resuelvas, documéntalo en Markdown. Explica el proceso de pensamiento, los errores, la solución final. Los recruiters leen estos.</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-content"><strong>Análisis de CVE público:</strong> toma un CVE reciente, reproduce el exploit en lab, documenta el análisis. Ejemplo: "CVE-2024-XXXX: análisis de buffer overflow en [software], PoC en Python, mitigaciones recomendadas".</div></div>
+    <div class="step-row"><div class="step-num">4</div><div class="step-content"><strong>Laboratorio documentado con Vagrant/Docker:</strong> "Active Directory Attack Lab — configuración completa, ataques Kerberoasting/Pass-the-Hash con detecciones SIGMA". Un repo que otros puedan clonar.</div></div>
+    <div class="step-row"><div class="step-num">5</div><div class="step-content"><strong>Reglas SIGMA/YARA contribuidas:</strong> contribuir a repositorios como SigmaHQ o YARA-Rules. Es contribución open source que te conecta con la comunidad profesional real.</div></div>
+
+    <hr class="divider">
+    <div class="subheading">Blog técnico — Tu voz pública</div>
+    <p class="body-text">Un blog técnico activo con 20+ posts te pone delante de miles de recruiters orgánicamente. Cada post es SEO permanente. Los mejores profesionales del campo tienen blogs o publicaciones activas.</p>
+    <div class="twocol">
+      <div class="card">
+        <div class="card-title">Qué publicar</div>
+        <ul class="body-list" style="margin-top:8px">
+          <li>Writeups de CTF (HTB, TryHackMe)</li>
+          <li>Análisis de CVEs recientes</li>
+          <li>Labs que construiste paso a paso</li>
+          <li>Explicaciones de técnicas de ataque/defensa</li>
+          <li>Reviews honestas de herramientas</li>
+          <li>Tu proceso aprendiendo algo nuevo</li>
+          <li>Errores que cometiste y cómo los resolviste</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Plataformas recomendadas</div>
+        <ul class="body-list" style="margin-top:8px">
+          <li><strong>Medium:</strong> fácil, comunidad grande, SEO bueno</li>
+          <li><strong>GitHub Pages:</strong> control total, free, muy profesional</li>
+          <li><strong>Hashnode:</strong> comunidad tech, buenas métricas</li>
+          <li><strong>Substack:</strong> si quieres newsletter + blog</li>
+          <li>Evitar: WordPress sin dominio propio</li>
+          <li>Frecuencia mínima: 1 post por semana</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="subheading">LinkedIn — Perfil que los recruiters encuentran</div>
+    <div class="step-row"><div class="step-num">1</div><div class="step-content"><strong>Headline específico:</strong> no "Estudiante de ciberseguridad". Sino "Cybersecurity student | Pentesting · Detection Engineering · Python | HackTheBox Top 5% · Security+ en proceso".</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-content"><strong>Publica contenido técnico 1–2x por semana:</strong> comparte lo que aprendes. Un concepto explicado simplemente. Un CTF resuelto. Una herramienta nueva. Consistencia supera a la perfección.</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-content"><strong>Conecta con propósito:</strong> no conexiones masivas. Conéctate con profesionales reales. Interactúa con su contenido antes de pedir algo. Da antes de recibir. La relación primero.</div></div>
+    <div class="step-row"><div class="step-num">4</div><div class="step-content"><strong>Skills verificables:</strong> agrega y certifica skills cuando puedas. Recruiters filtran por skills. Tener "Python", "Penetration Testing", "SIEM" con endorsements ayuda.</div></div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 6 · PLAN DIARIO
+  ══════════════════════════════════════ -->
+  <section class="section" id="s6">
+    <div class="sec-header">
+      <div class="sec-title">Plan diario, semanal y mensual</div>
+      <div class="sec-desc">Estructura concreta para el primer año. La disciplina sistemática supera al talento inconsistente.</div>
+    </div>
+
+    <div class="alert info">
+      <i class="ti ti-info-circle alert-icon"></i>
+      <div><strong>Principio clave:</strong> 2 horas diarias consistentes durante 3 años supera a 12 horas semanales durante 6 meses y luego abandono. La consistencia es la habilidad más escasa y más valiosa del campo.</div>
+    </div>
+
+    <div class="week-panel">
+      <div class="week-header"><span class="week-header-title">Semana tipo — Meses 1–3 (Fundamentos)</span><span class="tag tag-cyan">2–3 hrs/día</span></div>
+      <div class="week-row"><div class="week-day">Lunes + Miércoles</div><div class="week-content">Linux + Bash: OverTheWire Bandit, comandos nuevos, scripts básicos. Meta: resolver 2–3 challenges y documentarlos en notas personales (Obsidian o Notion).</div></div>
+      <div class="week-row"><div class="week-day">Martes + Jueves</div><div class="week-content">Python: 1 capítulo de Automate the Boring Stuff + escribir un script relacionado a seguridad. Meta: 1 script funcional nuevo por semana, subido a GitHub.</div></div>
+      <div class="week-row"><div class="week-day">Viernes</div><div class="week-content">Redes: 1 módulo de TryHackMe Pre-Security + práctica en Wireshark. Capturar tráfico real, entender qué se ve en cada protocolo.</div></div>
+      <div class="week-row"><div class="week-day">Sábado</div><div class="week-content">Práctica libre: TryHackMe rooms, videos técnicos (John Hammond, IppSec en YouTube). Construir homelab, explorar herramientas. Leer 1 artículo técnico en inglés.</div></div>
+      <div class="week-row"><div class="week-day">Domingo</div><div class="week-content">Revisión semanal: qué aprendí, qué debo reforzar. Actualizar notas. Planificar próxima semana. DESCANSO REAL — es parte del aprendizaje, no se negocia.</div></div>
+    </div>
+
+    <div class="week-panel">
+      <div class="week-header"><span class="week-header-title">Semana tipo — Meses 4–8 (Especialización)</span><span class="tag tag-cyan">3–4 hrs/día</span></div>
+      <div class="week-row"><div class="week-day">Lunes + Martes</div><div class="week-content">HackTheBox / TryHackMe: resolver 1 máquina completa. Documentar el proceso. Si no la resuelves en 2 horas, ver hints pero entender profundamente por qué funcionó la solución.</div></div>
+      <div class="week-row"><div class="week-day">Miércoles</div><div class="week-content">Teoría profunda: 1 tema de Security+ o video de protocolo específico. Leer 1 CVE reciente y entender exactamente cómo funciona el vector de ataque.</div></div>
+      <div class="week-row"><div class="week-day">Jueves</div><div class="week-content">Python para seguridad: trabajar en herramienta personal del portfolio. Leer código fuente de herramientas open source para entender cómo están construidas.</div></div>
+      <div class="week-row"><div class="week-day">Viernes</div><div class="week-content">Contenido técnico: escribir post de blog sobre lo aprendido esta semana O actualizar GitHub. Mínimo 1 post por semana. Publicar en LinkedIn con resumen del aprendizaje.</div></div>
+      <div class="week-row"><div class="week-day">Fin de semana</div><div class="week-content">CTF si hay activo (CTFtime.org). Networking en Discord/Twitter técnico. 1 conferencia de DEF CON o Black Hat en YouTube. Descanso real 1 día sin pantallas.</div></div>
+    </div>
+
+    <div class="week-panel">
+      <div class="week-header"><span class="week-header-title">Hitos mensuales — Primer año</span><span class="tag">Checkpoints de progreso</span></div>
+      <div class="week-row"><div class="week-day">Mes 1</div><div class="week-content">Kali Linux instalado y cómodo. Bandit completado. Python básico funcional. Primer script escrito y subido a GitHub.</div></div>
+      <div class="week-row"><div class="week-day">Mes 3</div><div class="week-content">TryHackMe Pre-Security path completo. 10 scripts Python escritos. GitHub con primeros repos. Blog creado con 3+ posts.</div></div>
+      <div class="week-row"><div class="week-day">Mes 5</div><div class="week-content">HackTheBox: 10 máquinas resueltas. Security+ al 70% estudiado. Primera herramienta propia con README profesional. Activo en 1 comunidad Discord de seguridad.</div></div>
+      <div class="week-row"><div class="week-day">Mes 8</div><div class="week-content">Security+ aprobado. 20 máquinas en HTB/THM. Portfolio con 3 proyectos documentados. Blog con 15+ posts. LinkedIn activo con 200+ conexiones relevantes.</div></div>
+      <div class="week-row"><div class="week-day">Mes 12</div><div class="week-content">Path de especialización en progreso. 1 CTF grupal participado. Primer bug bounty intentado. 5 repos públicos activos. Primeras solicitudes de trabajo enviadas con confianza.</div></div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 7 · ERRORES FATALES
+  ══════════════════════════════════════ -->
+  <section class="section" id="s7">
+    <div class="sec-header">
+      <div class="sec-title">Errores que destruyen carreras</div>
+      <div class="sec-desc">Los cometemos todos. Reconocerlos a tiempo ahorra años de tiempo y dinero perdido.</div>
+    </div>
+
+    <div class="alert danger">
+      <i class="ti ti-alert-circle alert-icon"></i>
+      <div><strong>Error #1 más costoso:</strong> Tutorial Hell. Ver 200 videos de YouTube sin nunca practicar. Sentir que "aprendo" cuando solo consumes pasivamente. El aprendizaje real ocurre cuando algo no funciona y tienes que resolverlo tú solo.</div>
+    </div>
+
+    <div class="vc-card"><i class="ti ti-alert-triangle vc-icon"></i><div><div class="vc-title">Tutorial Hell — Consumir sin crear</div><div class="vc-body">Regla práctica: por cada hora de contenido consumido, 2 horas de práctica. Si llevas 3 semanas sin escribir código, sin resolver un CTF, sin construir algo: alerta roja. Las habilidades se construyen haciendo, no viendo.</div></div></div>
+    <div class="vc-card"><i class="ti ti-alert-triangle vc-icon"></i><div><div class="vc-title">Certificaciones sin habilidad real detrás</div><div class="vc-body">Memorizar dumps, listar 10 certs en LinkedIn sin poder resolver un problema real. Los hiring managers técnicos detectan esto en la primera pregunta de entrevista. Un Security+ con 3 proyectos reales supera a 8 certificaciones sin práctica demostrable.</div></div></div>
+    <div class="vc-card"><i class="ti ti-alert-triangle vc-icon"></i><div><div class="vc-title">Saltarse fundamentos para ir "a lo interesante"</div><div class="vc-body">Querer hacer pentesting antes de entender TCP/IP. Hacer análisis de malware sin saber Linux. El edificio sin cimientos colapsa. Los fundamentos son lentos de aprender pero imposibles de simular con herramientas.</div></div></div>
+    <div class="vc-card"><i class="ti ti-alert-triangle vc-icon"></i><div><div class="vc-title">No documentar ni publicar lo aprendido</div><div class="vc-body">Aprender en silencio es invisible en el mercado actual. Publicar tu proceso, aunque seas junior, te posiciona como alguien serio. "Aprendo en público" es una estrategia de carrera, no vanidad. Cada post es SEO permanente.</div></div></div>
+    <div class="vc-card"><i class="ti ti-alert-triangle vc-icon"></i><div><div class="vc-title">Ignorar el inglés técnico</div><div class="vc-body">El 95% de documentación relevante, CVEs, papers y writeups de calidad están en inglés. Los trabajos remotos internacionales de $80k–150k USD requieren inglés fluido. Es la habilidad multiplicadora más importante que existe en este campo.</div></div></div>
+    <div class="vc-card"><i class="ti ti-alert-triangle vc-icon"></i><div><div class="vc-title">Querer aprender todo a la vez</div><div class="vc-body">Pentesting + Blue Team + malware + cloud + DevSecOps + IA al mismo tiempo = no aprender nada en profundidad. Elige 1 camino principal por al menos 6–12 meses. La especialización profunda supera al generalismo superficial en el mercado de 2026.</div></div></div>
+    <div class="vc-card"><i class="ti ti-alert-triangle vc-icon"></i><div><div class="vc-title">Usar herramientas sin entender qué hacen</div><div class="vc-body">Ejecutar Metasploit sin saber qué exploit usa ni por qué funciona. Hacer nmap sin interpretar los flags. Ser operador de herramientas es ser reemplazable por IA. Entender el mecanismo es lo que hace valiosos a los profesionales.</div></div></div>
+    <div class="vc-card"><i class="ti ti-alert-triangle vc-icon"></i><div><div class="vc-title">No construir networking desde el primer día</div><div class="vc-body">El 70–80% de los trabajos se consiguen por networking, no por aplicaciones en frío. Conectarte con profesionales, participar en comunidades, contribuir a proyectos: esto construye reputación que las solicitudes de empleo no pueden reemplazar.</div></div></div>
+
+    <hr class="divider">
+    <div class="subheading">Hábitos diarios del profesional que sí llega lejos</div>
+    <ul class="body-list">
+      <li><strong>Leer 1 artículo técnico o CVE en inglés</strong> cada día (15–20 min). Se acumula en conocimiento profundo.</li>
+      <li><strong>Practicar activamente</strong> al menos 5 días por semana, aunque sean 45 minutos.</li>
+      <li><strong>Documentar todo</strong> en un sistema de notas personal (Obsidian, Notion). El conocimiento sin documentación se pierde.</li>
+      <li><strong>Publicar algo</strong> al menos una vez por semana: GitHub, blog, LinkedIn, Discord.</li>
+      <li><strong>Revisar el roadmap mensualmente</strong> y ajustar. El plan que no se revisa se convierte en un deseo.</li>
+      <li><strong>Descanso real</strong> sin culpa. El cerebro consolida conocimiento durante el descanso.</li>
+    </ul>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 8 · IA COMO ALIADA
+  ══════════════════════════════════════ -->
+  <section class="section" id="s8">
+    <div class="sec-header">
+      <div class="sec-title">La IA como aliada estratégica</div>
+      <div class="sec-desc">No compitas contra la IA. Úsala para multiplicar tu capacidad. Quien sabe usarla es 3–5x más productivo.</div>
+    </div>
+
+    <div class="alert success">
+      <i class="ti ti-cpu alert-icon"></i>
+      <div><strong>Cambio de mentalidad necesario:</strong> La IA no va a reemplazarte a ti. Va a reemplazar a quienes no saben usarla. Los profesionales que usan IA como multiplicador están produciendo el trabajo de 3 personas. Esa es una ventaja masiva.</div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card"><div class="card-title">Tutor infinito</div><div class="card-body">Usar Claude/ChatGPT como tutor socrático. "Explícame cómo funciona Kerberoasting como si tuviera que defenderme de él." Preguntar hasta entender de verdad, sin vergüenza.</div></div>
+      <div class="card"><div class="card-title">Code review y debugging</div><div class="card-body">Pegar código Python que no funciona y pedir explicación del error + mejoras. Entender los fixes, no solo copiarlos. Es como tener un pair programmer que nunca se cansa.</div></div>
+      <div class="card"><div class="card-title">Escenarios de práctica</div><div class="card-body">"Dame 5 escenarios de análisis forense para practicar" o "Simula un red team report parcial y dime qué falta". La IA genera práctica infinita adaptada a tu nivel.</div></div>
+      <div class="card"><div class="card-title">Resumir documentación</div><div class="card-body">Pegar páginas de RFC, man pages o documentación densa y pedir "explica esto en términos prácticos con ejemplos". Reducir tiempo de absorción a 1/5 del normal.</div></div>
+      <div class="card"><div class="card-title">Investigación de CVEs</div><div class="card-body">"Explícame el vector de ataque de CVE-2024-XXXX, qué componente afecta y cómo detectarlo." Punto de partida que luego verificas con fuentes primarias siempre.</div></div>
+      <div class="card"><div class="card-title">Mejorar writeups</div><div class="card-body">Escribir un borrador técnico y pedir feedback sobre claridad, estructura y precisión técnica. Elevar la calidad del contenido publicado en blog y GitHub.</div></div>
+    </div>
+
+    <hr class="divider">
+    <div class="subheading">Automatización con IA en tareas de seguridad reales</div>
+    <div class="step-row"><div class="step-num">1</div><div class="step-content"><strong>Scripts de reconocimiento:</strong> usar IA para generar el esqueleto de scripts Python de enum/recon, luego customizarlos para tu caso. Ahorra el 80% del tiempo de boilerplate y te enfoca en la lógica real.</div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-content"><strong>Análisis de logs con IA:</strong> herramientas como Microsoft Copilot for Security, Elastic AI Assistant. Entender cómo funcionan para usarlas estratégicamente, no solo saber que existen.</div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-content"><strong>Generación de reglas de detección:</strong> "Dado este log de ataque, ayúdame a escribir una regla SIGMA para detectarlo." Punto de partida que debes verificar, ajustar y testear contra ataques reales.</div></div>
+    <div class="step-row"><div class="step-num">4</div><div class="step-content"><strong>Report writing asistido:</strong> los pentesters que usan IA para generar borradores de reportes producen reportes más consistentes más rápido. El humano revisa, ajusta y agrega el criterio técnico real.</div></div>
+    <div class="step-row"><div class="step-num">5</div><div class="step-content"><strong>Preparación para entrevistas:</strong> "Hazme preguntas técnicas de pentesting de nivel junior como si fueras un hiring manager." Practicar respuestas hasta dominar la comunicación técnica bajo presión.</div></div>
+
+    <div class="alert warning" style="margin-top:20px">
+      <i class="ti ti-alert-triangle alert-icon"></i>
+      <div><strong>Advertencia importante:</strong> La IA comete errores técnicos con confianza. Nunca uses código generado por IA en producción sin entenderlo línea por línea. Nunca confíes en técnicas de ataque que no verificaste en fuentes primarias. La IA es un acelerador, nunca un reemplazo del criterio técnico real.</div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECTION 9 · CAMINOS
+  ══════════════════════════════════════ -->
+  <section class="section" id="s9">
+    <div class="sec-header">
+      <div class="sec-title">Caminos según tu objetivo específico</div>
+      <div class="sec-desc">Estrategia concreta para cada meta. El camino importa tanto como el destino.</div>
+    </div>
+
+    <table class="data-table">
+      <thead><tr><th>Objetivo</th><th>Prioridades clave</th><th>Certificaciones</th><th>Plataformas</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Trabajo remoto internacional</strong></td><td>Inglés C1+, GitHub activo, especialización cloud/appsec, LinkedIn optimizado, timezone overlap USA/Europa</td><td>Security+ → AWS Security o OSCP</td><td>LinkedIn Jobs, Remotive.io, We Work Remotely, Otta</td></tr>
+        <tr><td><strong>Pentester profesional</strong></td><td>OSCP como meta, HTB Pro Hacker+, AD attacks profundo, report writing profesional, Python para exploits, cloud pentesting</td><td>eJPT → OSCP → OSEP/CRTE</td><td>HackTheBox, TCM Security, PentesterLab, PortSwigger</td></tr>
+        <tr><td><strong>Blue Team / SOC senior</strong></td><td>Detection Engineering foco, Elastic/Splunk profundo, MITRE ATT&CK, reglas SIGMA/KQL, Threat Hunting, Python para automatización</td><td>Security+ → CySA+ → GIAC GCIH</td><td>Blue Team Labs Online, LetsDefend, Elastic tutorials</td></tr>
+        <tr><td><strong>Cloud Security Engineer</strong></td><td>AWS/Azure profundo, IaC con Terraform, container security, CloudGoat labs, IAM privilege escalation, CSPM tools</td><td>AWS Practitioner → Solutions Arch → Security Specialty</td><td>CloudGoat, Flaws.cloud, HackTricks Cloud</td></tr>
+        <tr><td><strong>Investigador de seguridad</strong></td><td>Bug bounty activo, CVE publications, malware analysis, reverse engineering, escribir papers, contribuir open source</td><td>OSCP → GREM → publicaciones técnicas</td><td>HackerOne, Bugcrowd, OpenSecurityTraining2, arxiv</td></tr>
+      </tbody>
+    </table>
+
+    <hr class="divider">
+    <div class="subheading">Herramientas que debes dominar sí o sí</div>
+    <div class="twocol">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px">⚔ Ofensivo / Red Team</div>
+        <div><span class="tag">Nmap</span><span class="tag">Burp Suite</span><span class="tag">BloodHound</span><span class="tag">Mimikatz</span><span class="tag">Metasploit</span><span class="tag">ffuf/gobuster</span><span class="tag">Impacket</span><span class="tag">Sliver C2</span><span class="tag">LinPEAS/WinPEAS</span><span class="tag">CrackMapExec</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px">🛡 Defensivo / Blue Team</div>
+        <div><span class="tag">Elastic/Splunk</span><span class="tag">Wireshark</span><span class="tag">Velociraptor</span><span class="tag">MITRE ATT&CK Nav</span><span class="tag">Atomic Red Team</span><span class="tag">Sigma rules</span><span class="tag">TheHive</span><span class="tag">MISP</span></div>
+      </div>
+    </div>
+    <div class="twocol" style="margin-top:0">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px">☁ Cloud Security</div>
+        <div><span class="tag">Prowler</span><span class="tag">ScoutSuite</span><span class="tag">Terraform</span><span class="tag">Trivy</span><span class="tag">Snyk</span><span class="tag">AWS Security Hub</span><span class="tag">CloudMapper</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px">🔬 Forense / Malware</div>
+        <div><span class="tag">Ghidra</span><span class="tag">IDA Free</span><span class="tag">Volatility</span><span class="tag">Autopsy</span><span class="tag">ANY.RUN</span><span class="tag">VirusTotal</span><span class="tag">x64dbg</span></div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <div class="subheading">Plataformas de aprendizaje práctico</div>
+    <table class="data-table">
+      <thead><tr><th>Plataforma</th><th>Nivel</th><th>Para qué</th><th>Costo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>TryHackMe</strong></td><td><span class="tag tag-green">Principiante</span></td><td>Aprender desde cero con guía estructurada. Mejor para el primer año.</td><td>Gratis / $14/mes</td></tr>
+        <tr><td><strong>HackTheBox</strong></td><td><span class="tag tag-amber">Intermedio+</span></td><td>Máquinas reales sin pistas. El ranking importa en el mercado laboral.</td><td>Gratis / $14/mes</td></tr>
+        <tr><td><strong>PortSwigger Web Academy</strong></td><td><span class="tag tag-green">Todos</span></td><td>El mejor recurso gratuito para web app security. Obligatorio.</td><td>Gratis</td></tr>
+        <tr><td><strong>TCM Security</strong></td><td><span class="tag tag-amber">Intermedio</span></td><td>Cursos prácticos de pentesting y AD attacks. Excelente precio/valor.</td><td>$30/curso</td></tr>
+        <tr><td><strong>Blue Team Labs Online</strong></td><td><span class="tag tag-green">Principiante+</span></td><td>Labs enfocados en defensa, forense e incident response.</td><td>Gratis / premium</td></tr>
+        <tr><td><strong>CloudGoat (Rhino Security)</strong></td><td><span class="tag tag-amber">Intermedio</span></td><td>Labs de cloud vulnerable en AWS. Imprescindible para cloud security.</td><td>Gratis</td></tr>
+        <tr><td><strong>HackerOne / Bugcrowd</strong></td><td><span class="tag tag-amber">Intermedio+</span></td><td>Bug bounty real. Aprender reporting y encontrar vulns reales.</td><td>Gratis</td></tr>
+      </tbody>
+    </table>
+
+    <div class="alert info">
+      <i class="ti ti-target alert-icon"></i>
+      <div><strong>Mensaje final:</strong> No busques ser "bueno en ciberseguridad". Busca ser reconociblemente excelente en una cosa específica. "El que sabe de cloud misconfigurations y tiene 3 writeups de CloudGoat en su blog" consigue trabajo. "El que estudia todo un poco" no. Especialízate temprano, publica lo que aprendes, construye en público, y usa la IA como multiplicador. El mercado de 2026 premia la profundidad demostrable por encima de todo lo demás.</div>
+    </div>
+  </section>
+
+</div><!-- /layout -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">Cyber<span>Path</span></div>
+  <div class="footer-text">Guía estratégica de ciberseguridad · Primer año · Mentoría Premium 2026</div>
+  <div class="footer-mono">// Construido para profesionales del futuro · IT & Cybersecurity</div>
+</footer>
+
+<script>
+// ── SECTION SWITCHING ──
+function goSec(idx) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('s' + idx).classList.add('active');
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+  // Re-trigger bar animations
+  const bars = document.getElementById('s' + idx).querySelectorAll('.bar-fill');
+  bars.forEach(b => {
+    b.style.animation = 'none';
+    b.offsetHeight;
+    b.style.animation = '';
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── ACCORDION ──
+function toggleAcc(el) {
+  el.classList.toggle('open');
+}
+
+// ── SCROLL-TRIGGERED BARS ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('bars-animated');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.bars-block').forEach(el => observer.observe(el));
+
+// ── STAGGER CARD ANIMATIONS ──
+function staggerCards() {
+  document.querySelectorAll('.card').forEach((card, i) => {
+    card.style.animationDelay = (i * 0.05) + 's';
+  });
+}
+staggerCards();
+</script>
+</body>
+</html>
